@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI·디지털 도구를 활용한 백워드 기반 수업설계 워크시트</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green-dark: #0F6E56;
+    --green-mid: #1D9E75;
+    --green-light: #E1F5EE;
+    --green-border: #9FE1CB;
+    --blue-dark: #185FA5;
+    --blue-light: #E6F1FB;
+    --blue-border: #B5D4F4;
+    --amber-dark: #854F0B;
+    --amber-light: #FAEEDA;
+    --amber-border: #FAC775;
+    --pink-border: #F4C0D1;
+    --gray-bg: #F7F7F5;
+    --gray-border: #E0DDD5;
+    --text-primary: #1a1a1a;
+    --text-secondary: #666;
+    --white: #fff;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+  }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--gray-bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* TOP HEADER */
+  .site-header {
+    background: var(--green-mid);
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  }
+  .site-header .logo {
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .site-header .logo span {
+    background: rgba(255,255,255,0.2);
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+  .header-save {
+    background: #fff;
+    color: var(--green-dark);
+    border: none;
+    border-radius: var(--radius-md);
+    padding: 7px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: background .15s;
+  }
+  .header-save:hover { background: var(--green-light); }
+
+  /* MAIN LAYOUT */
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 28px 20px 60px;
+  }
+
+  /* HERO */
+  .hero {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+  .hero .badge {
+    display: inline-block;
+    background: var(--green-light);
+    color: var(--green-dark);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+    letter-spacing: .3px;
+  }
+  .hero h1 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+  .hero p {
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+
+  /* PROGRESS */
+  .progress-wrap {
+    margin-bottom: 24px;
+  }
+  .progress-bar {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 12px;
+  }
+  .prog-seg {
+    flex: 1;
+    height: 6px;
+    background: #E0DDD5;
+    border-radius: 3px;
+    transition: background .3s;
+  }
+  .prog-seg.done { background: var(--green-mid); }
+  .prog-seg.active { background: var(--green-border); }
+
+  /* STEP NAV */
+  .step-nav {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  .step-btn {
+    flex: 1;
+    padding: 12px 8px;
+    border: 1px solid var(--gray-border);
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    text-align: center;
+    transition: all .15s;
+    font-family: inherit;
+  }
+  .step-btn:hover { background: var(--gray-bg); border-color: var(--green-border); }
+  .step-btn.active { border: 2px solid var(--green-mid); background: var(--green-light); }
+  .step-btn .snum { font-size: 11px; color: var(--green-dark); font-weight: 700; display: block; margin-bottom: 3px; }
+  .step-btn .stitle { font-size: 12px; color: var(--text-primary); font-weight: 500; }
+  .step-btn.active .stitle { color: var(--green-dark); }
+
+  /* CARD */
+  .card {
+    background: var(--white);
+    border: 1px solid var(--gray-border);
+    border-radius: var(--radius-lg);
+    padding: 20px 24px;
+    margin-bottom: 16px;
+  }
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--gray-border);
+  }
+  .step-dot {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .dot-green { background: var(--green-light); color: var(--green-dark); }
+  .dot-blue { background: var(--blue-light); color: var(--blue-dark); }
+  .dot-amber { background: var(--amber-light); color: var(--amber-dark); }
+  .card-header h2 { font-size: 16px; font-weight: 700; color: var(--text-primary); margin: 0; }
+  .card-header .eng { font-size: 11px; color: var(--text-secondary); display: block; margin-top: 2px; }
+
+  /* FORM ELEMENTS */
+  .section { margin-bottom: 16px; }
+  .section > label {
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-weight: 700;
+    display: block;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+  }
+  .hint {
+    font-size: 11px;
+    color: #0F6E56;
+    margin-bottom: 7px;
+    padding: 7px 12px;
+    background: var(--green-light);
+    border-radius: var(--radius-md);
+    border-left: 3px solid var(--green-border);
+    line-height: 1.6;
+  }
+  textarea, input[type="text"] {
+    width: 100%;
+    padding: 9px 12px;
+    font-size: 13px;
+    border: 1px solid var(--gray-border);
+    border-radius: var(--radius-md);
+    background: var(--white);
+    color: var(--text-primary);
+    font-family: inherit;
+    resize: vertical;
+    line-height: 1.6;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  textarea:focus, input[type="text"]:focus {
+    outline: none;
+    border-color: var(--green-mid);
+    box-shadow: 0 0 0 3px rgba(29,158,117,.1);
+  }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .gap-stack { display: grid; gap: 8px; }
+
+  /* RUBRIC */
+  .rubric-table { width: 100%; border-collapse: collapse; margin-top: 4px; }
+  .rubric-table th {
+    padding: 7px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--blue-light);
+    border: 1px solid var(--blue-border);
+    text-align: center;
+    color: var(--blue-dark);
+  }
+  .rubric-table th:first-child { text-align: left; }
+  .rubric-table td { border: 1px solid var(--gray-border); padding: 4px; }
+  .rubric-table td input { border: none; border-radius: 0; background: transparent; padding: 4px 6px; font-size: 12px; text-align: center; }
+  .rubric-table td:first-child input { text-align: left; font-weight: 500; }
+  .rubric-table td input:focus { background: var(--blue-light); outline: none; }
+
+  /* FLOW TABLE */
+  .flow-grid {
+    display: grid;
+    grid-template-columns: 80px 1fr 1fr 1fr;
+    gap: 0;
+    border: 1px solid var(--gray-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .flow-grid-header {
+    display: grid;
+    grid-template-columns: 80px 1fr 1fr 1fr;
+    gap: 0;
+    background: var(--amber-light);
+    border-bottom: 1px solid var(--amber-border);
+  }
+  .flow-grid-header div {
+    padding: 7px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--amber-dark);
+    border-right: 1px solid var(--amber-border);
+    text-align: center;
+  }
+  .flow-grid-header div:last-child { border-right: none; }
+  .flow-row-grid {
+    display: contents;
+  }
+  .flow-label {
+    padding: 10px 8px;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    border-right: 1px solid var(--gray-border);
+    border-bottom: 1px solid var(--gray-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fafafa;
+  }
+  .flow-label.intro { border-left: 4px solid var(--green-border); color: var(--green-dark); }
+  .flow-label.dev1 { border-left: 4px solid var(--blue-border); color: var(--blue-dark); }
+  .flow-label.dev2 { border-left: 4px solid var(--amber-border); color: var(--amber-dark); }
+  .flow-label.close { border-left: 4px solid var(--pink-border); color: #993556; }
+  .flow-cell {
+    border-right: 1px solid var(--gray-border);
+    border-bottom: 1px solid var(--gray-border);
+  }
+  .flow-cell:last-child { border-right: none; }
+  .flow-row-grid:last-child .flow-label,
+  .flow-row-grid:last-child .flow-cell { border-bottom: none; }
+  .flow-cell textarea {
+    border: none;
+    border-radius: 0;
+    min-height: 64px;
+    font-size: 12px;
+    resize: none;
+    padding: 8px 10px;
+    background: transparent;
+  }
+  .flow-cell textarea:focus { background: #fffdf7; box-shadow: none; border: none; }
+
+  /* AI TIP */
+  .ai-tip {
+    background: var(--green-light);
+    border-radius: var(--radius-md);
+    padding: 9px 13px;
+    font-size: 12px;
+    color: #085041;
+    margin-top: 10px;
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    line-height: 1.6;
+  }
+  .ai-tip svg { flex-shrink: 0; margin-top: 1px; }
+
+  /* CHECKLIST */
+  .checklist { display: grid; gap: 2px; }
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: var(--radius-md);
+    transition: background .12s;
+    cursor: pointer;
+  }
+  .check-item:hover { background: var(--gray-bg); }
+  .check-item input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--green-mid);
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .check-item label { font-size: 13px; color: var(--text-primary); cursor: pointer; line-height: 1.5; }
+
+  /* ACTIONS */
+  .actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .btn-primary {
+    flex: 1;
+    padding: 12px;
+    background: var(--green-mid);
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background .15s;
+  }
+  .btn-primary:hover { background: var(--green-dark); }
+  .btn-secondary {
+    padding: 12px 20px;
+    background: var(--white);
+    border: 1px solid var(--gray-border);
+    border-radius: var(--radius-md);
+    font-size: 13px;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--text-primary);
+    transition: background .15s;
+  }
+  .btn-secondary:hover { background: var(--gray-bg); }
+  .btn-pdf {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 12px 24px;
+    background: var(--blue-dark);
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background .15s;
+  }
+  .btn-pdf:hover { background: #0C447C; }
+
+  /* COMPLETE */
+  .complete-card {
+    text-align: center;
+    padding: 40px 24px;
+  }
+  .complete-icon {
+    width: 64px;
+    height: 64px;
+    background: var(--green-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+  }
+  .complete-icon svg { color: var(--green-mid); }
+  .complete-card h2 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+  .complete-card p { font-size: 13px; color: var(--text-secondary); margin-bottom: 24px; line-height: 1.7; }
+  .complete-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+  .hidden { display: none !important; }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    font-size: 11px;
+    color: #aaa;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--gray-border);
+  }
+
+  @media (max-width: 600px) {
+    .grid2 { grid-template-columns: 1fr; }
+    .flow-grid, .flow-grid-header { grid-template-columns: 60px 1fr 1fr; }
+    .flow-grid-header div:nth-child(4),
+    .flow-row-grid .flow-cell:nth-child(4) { display: none; }
+    .card { padding: 16px; }
+    .container { padding: 16px 12px 60px; }
+    .step-nav { gap: 6px; }
+    .step-btn { padding: 10px 4px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="logo">
+    📋 백워드 기반 수업설계 워크시트
+    <span>7과정 · 집합 연수</span>
+  </div>
+  <button class="header-save" onclick="downloadPDF()">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    PDF 저장
+  </button>
+</header>
+
+<div class="container">
+  <div class="hero">
+    <span class="badge">AI·디지털 도구 활용 수업 컨설팅</span>
+    <h1>AI·디지털 도구를 활용한<br>백워드 기반 수업설계안</h1>
+    <p>STEP 1 → STEP 2 → STEP 3 순서대로 작성하고 완성 버튼을 누르세요</p>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-bar">
+      <div class="prog-seg active" id="ps1"></div>
+      <div class="prog-seg" id="ps2"></div>
+      <div class="prog-seg" id="ps3"></div>
+    </div>
+    <div class="step-nav">
+      <button class="step-btn active" id="nb1" onclick="goStep(1)">
+        <span class="snum">STEP 1</span>
+        <span class="stitle">바람직한 결과</span>
+      </button>
+      <button class="step-btn" id="nb2" onclick="goStep(2)">
+        <span class="snum">STEP 2</span>
+        <span class="stitle">이해의 증거</span>
+      </button>
+      <button class="step-btn" id="nb3" onclick="goStep(3)">
+        <span class="snum">STEP 3</span>
+        <span class="stitle">학습 경험 설계</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== STEP 1 ===== -->
+  <div id="step1">
+    <div class="card">
+      <div class="card-header">
+        <div class="step-dot dot-green">1</div>
+        <div>
+          <h2>바람직한 결과 규명</h2>
+          <span class="eng">Desired Results</span>
+        </div>
+      </div>
+
+      <div class="section">
+        <label>기본 정보</label>
+        <div class="grid2">
+          <input type="text" id="name" placeholder="이름">
+          <input type="text" id="school" placeholder="학교">
+        </div>
+        <input type="text" id="subject" placeholder="교과 / 학년  (예: 영어 / 중3)" style="margin-top:8px">
+      </div>
+
+      <div class="section">
+        <label>① 성취기준 (1개 이상)</label>
+        <div class="hint">예) [9영03-04] 일상적인 주제에 대해 자신의 의견을 쓸 수 있다.</div>
+        <textarea id="standard" rows="3" placeholder="해당 교과의 성취기준 코드와 내용을 입력하세요"></textarea>
+      </div>
+
+      <div class="section">
+        <label>② 핵심 질문</label>
+        <div class="hint">단원을 마친 후 학생들이 탐구할 수 있는 <strong>열린 질문</strong>을 작성하세요.</div>
+        <textarea id="essQ" rows="2" placeholder="예) 설득력 있는 글을 쓰려면 무엇이 필요할까?"></textarea>
+      </div>
+
+      <div class="section">
+        <label>③ 이해 (Understanding)</label>
+        <textarea id="understand" rows="2" placeholder="예) 설득력 있는 글은 명확한 주장과 근거로 구성된다."></textarea>
+      </div>
+
+      <div class="section">
+        <label>④ 핵심 지식 &amp; 기능 (Knowledge &amp; Skills)</label>
+        <textarea id="kskills" rows="2" placeholder="예) 주장-근거-결론 구조, 접속사 활용, 반론 다루기"></textarea>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn-primary" onclick="goStep(2)">다음 단계 → STEP 2</button>
+    </div>
+  </div>
+
+  <!-- ===== STEP 2 ===== -->
+  <div id="step2" class="hidden">
+    <div class="card">
+      <div class="card-header">
+        <div class="step-dot dot-blue">2</div>
+        <div>
+          <h2>이해의 증거 결정</h2>
+          <span class="eng">Evidence of Understanding</span>
+        </div>
+      </div>
+
+      <div class="section">
+        <label>① 수행과제</label>
+        <div class="hint">학생이 이해를 '실제로 보여주는' 과제를 설계하세요. (형식·내용·대상·목적 포함)</div>
+        <div class="gap-stack">
+          <input type="text" id="taskType" placeholder="과제 유형  예) 영어 에세이 (설득 글쓰기 3단락)">
+          <textarea id="taskCond" rows="3" placeholder="수행 조건  예) 3단락 이상, AI 도구로 초안 작성 후 직접 수정"></textarea>
+          <input type="text" id="taskEval" placeholder="평가 방법  예) 루브릭 기반 동료 평가 + 교사 평가">
+          <input type="text" id="taskAI" placeholder="AI 도구 활용 계획  예) ChatGPT 초안 생성, Grammarly 검토">
+        </div>
+        <div class="ai-tip">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          AI 도구는 <strong>'학생의 사고를 보조'</strong>하는 역할로 계획하세요. 단순 대체가 아닌 교육적 의도를 명확히!
+        </div>
+      </div>
+
+      <div class="section">
+        <label>② 루브릭 (간략 버전)</label>
+        <div style="overflow-x:auto">
+          <table class="rubric-table">
+            <thead>
+              <tr>
+                <th style="width:140px; text-align:left;">평가 영역</th>
+                <th>A</th><th>B</th><th>C</th><th>D</th><th>E</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><input type="text" id="ra1" placeholder="영역 1"></td>
+                <td><input type="text" id="ra1a"></td><td><input type="text" id="ra1b"></td>
+                <td><input type="text" id="ra1c"></td><td><input type="text" id="ra1d"></td><td><input type="text" id="ra1e"></td>
+              </tr>
+              <tr>
+                <td><input type="text" id="ra2" placeholder="영역 2"></td>
+                <td><input type="text" id="ra2a"></td><td><input type="text" id="ra2b"></td>
+                <td><input type="text" id="ra2c"></td><td><input type="text" id="ra2d"></td><td><input type="text" id="ra2e"></td>
+              </tr>
+              <tr>
+                <td><input type="text" id="ra3" placeholder="영역 3"></td>
+                <td><input type="text" id="ra3a"></td><td><input type="text" id="ra3b"></td>
+                <td><input type="text" id="ra3c"></td><td><input type="text" id="ra3d"></td><td><input type="text" id="ra3e"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn-secondary" onclick="goStep(1)">← 이전</button>
+      <button class="btn-primary" onclick="goStep(3)">다음 단계 → STEP 3</button>
+    </div>
+  </div>
+
+  <!-- ===== STEP 3 ===== -->
+  <div id="step3" class="hidden">
+    <div class="card">
+      <div class="card-header">
+        <div class="step-dot dot-amber">3</div>
+        <div>
+          <h2>학습 경험 설계</h2>
+          <span class="eng">Learning Plan — 수업 활동 흐름 + AI·디지털 도구 배치</span>
+        </div>
+      </div>
+
+      <div class="section">
+        <label>수업 활동 흐름표</label>
+        <div class="flow-grid-header">
+          <div>단계</div>
+          <div>학습 활동</div>
+          <div>AI·디지털 도구</div>
+          <div>교육적 목적 (Why?)</div>
+        </div>
+        <div class="flow-grid">
+          <div class="flow-row-grid">
+            <div class="flow-label intro">도입</div>
+            <div class="flow-cell"><textarea id="f1a" placeholder="학습 활동 내용을 입력하세요"></textarea></div>
+            <div class="flow-cell"><textarea id="f1b" placeholder="예) Padlet, Mentimeter"></textarea></div>
+            <div class="flow-cell"><textarea id="f1c" placeholder="예) 배경 지식 활성화"></textarea></div>
+          </div>
+          <div class="flow-row-grid">
+            <div class="flow-label dev1">전개①</div>
+            <div class="flow-cell"><textarea id="f2a" placeholder="학습 활동 내용을 입력하세요"></textarea></div>
+            <div class="flow-cell"><textarea id="f2b" placeholder="예) ChatGPT, Canva"></textarea></div>
+            <div class="flow-cell"><textarea id="f2c" placeholder="예) 개념 이해 지원"></textarea></div>
+          </div>
+          <div class="flow-row-grid">
+            <div class="flow-label dev2">전개②</div>
+            <div class="flow-cell"><textarea id="f3a" placeholder="학습 활동 내용을 입력하세요"></textarea></div>
+            <div class="flow-cell"><textarea id="f3b" placeholder="예) Google Docs, Grammarly"></textarea></div>
+            <div class="flow-cell"><textarea id="f3c" placeholder="예) 협력 글쓰기·피드백"></textarea></div>
+          </div>
+          <div class="flow-row-grid">
+            <div class="flow-label close">정리</div>
+            <div class="flow-cell"><textarea id="f4a" placeholder="학습 활동 내용을 입력하세요"></textarea></div>
+            <div class="flow-cell"><textarea id="f4b" placeholder="예) Kahoot, Quizlet"></textarea></div>
+            <div class="flow-cell"><textarea id="f4c" placeholder="예) 형성평가·마무리"></textarea></div>
+          </div>
+        </div>
+        <div class="ai-tip">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <span><strong>자기점검:</strong> 이 AI 도구는 이 단계에서 왜 사용되는가? 교육적 의도가 없다면 빼세요!</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" style="margin-bottom:4px">
+        <div class="step-dot dot-amber" style="font-size:18px">✓</div>
+        <h2 style="font-size:15px">최종 체크리스트</h2>
+      </div>
+      <div class="checklist">
+        <div class="check-item"><input type="checkbox" id="c1"><label for="c1">성취기준과 수행과제가 연결되어 있는가?</label></div>
+        <div class="check-item"><input type="checkbox" id="c2"><label for="c2">핵심 질문이 열린 질문 형태인가?</label></div>
+        <div class="check-item"><input type="checkbox" id="c3"><label for="c3">AI 도구 사용에 교육적 의도가 명확한가?</label></div>
+        <div class="check-item"><input type="checkbox" id="c4"><label for="c4">루브릭 기준이 학생이 이해할 수 있는 언어인가?</label></div>
+        <div class="check-item"><input type="checkbox" id="c5"><label for="c5">수업 흐름이 도입→전개→정리로 자연스럽게 연결되는가?</label></div>
+        <div class="check-item"><input type="checkbox" id="c6"><label for="c6">AI 도구가 학생의 사고를 보조하는가? (단순 대체 ❌)</label></div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn-secondary" onclick="goStep(2)">← 이전</button>
+      <button class="btn-primary" onclick="finish()">✓ 설계안 완성!</button>
+    </div>
+  </div>
+
+  <!-- ===== COMPLETE ===== -->
+  <div id="stepDone" class="hidden">
+    <div class="card complete-card">
+      <div class="complete-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1D9E75" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </div>
+      <h2>수업설계안이 완성됐어요! 🎉</h2>
+      <p>
+        수고하셨습니다!<br>
+        아래 버튼으로 PDF를 저장하거나, 처음으로 돌아가 다시 작성할 수 있어요.<br>
+        <span style="font-size:12px;color:#aaa">집합 9차시에서 도구 심화 실습과 체크리스트 점검을 통해 더욱 구체화할 예정입니다.</span>
+      </p>
+      <div class="complete-actions">
+        <button class="btn-pdf" onclick="downloadPDF()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          PDF로 저장하기
+        </button>
+        <button class="btn-secondary" onclick="reset()">처음부터 다시 작성</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    AI·디지털 도구를 활용한 백워드 기반 수업설계 워크시트 | 7과정 집합 연수
+  </div>
+</div>
+
+<script>
+function g(id){ return document.getElementById(id); }
+function v(id){ return (g(id)||{}).value||''; }
+function chk(id){ return g(id)&&g(id).checked; }
+
+function goStep(n){
+  [1,2,3].forEach(function(i){
+    g('step'+i).classList.toggle('hidden', i!==n);
+    var nb=g('nb'+i);
+    nb.classList.toggle('active', i===n);
+    var ps=g('ps'+i);
+    if(i<n){ ps.classList.add('done'); ps.classList.remove('active'); }
+    else if(i===n){ ps.classList.add('active'); ps.classList.remove('done'); }
+    else{ ps.classList.remove('done','active'); }
+  });
+  g('stepDone').classList.add('hidden');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function finish(){
+  [1,2,3].forEach(function(i){
+    g('step'+i).classList.add('hidden');
+    g('ps'+i).classList.add('done');
+    g('ps'+i).classList.remove('active');
+  });
+  g('stepDone').classList.remove('hidden');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function reset(){
+  document.querySelectorAll('textarea, input[type="text"]').forEach(function(el){ el.value=''; });
+  document.querySelectorAll('input[type="checkbox"]').forEach(function(el){ el.checked=false; });
+  g('stepDone').classList.add('hidden');
+  goStep(1);
+}
+
+function esc(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>'); }
+
+function row(label, val){
+  if(!val) return '';
+  return '<tr><td style="width:130px;padding:6px 10px;background:#f4f9f6;font-weight:700;font-size:12px;border:1px solid #c8e6d8;vertical-align:top;color:#0F6E56">'+label+'</td><td style="padding:6px 10px;font-size:13px;border:1px solid #c8e6d8;line-height:1.7">'+esc(val)+'</td></tr>';
+}
+
+function downloadPDF(){
+  var checks = ['성취기준과 수행과제 연결','핵심 질문이 열린 질문 형태','AI 도구 교육적 의도 명확','루브릭 기준 학생 언어로 작성','수업 흐름 자연스럽게 연결','AI 도구가 사고 보조 역할'];
+  var checkHtml = checks.map(function(c,i){
+    return '<tr><td style="padding:6px 10px;font-size:12px;border:1px solid #e0e0e0">'+(chk('c'+(i+1))?'✅ ':'☐ ')+c+'</td></tr>';
+  }).join('');
+
+  var rubricRows = '';
+  [1,2,3].forEach(function(i){
+    var area = v('ra'+i);
+    if(area){
+      rubricRows += '<tr><td style="padding:5px 8px;font-size:12px;border:1px solid #e0e0e0;font-weight:700">'+esc(area)+'</td>'
+        +'<td style="padding:5px 6px;font-size:11px;border:1px solid #e0e0e0;text-align:center">'+esc(v('ra'+i+'a'))+'</td>'
+        +'<td style="padding:5px 6px;font-size:11px;border:1px solid #e0e0e0;text-align:center">'+esc(v('ra'+i+'b'))+'</td>'
+        +'<td style="padding:5px 6px;font-size:11px;border:1px solid #e0e0e0;text-align:center">'+esc(v('ra'+i+'c'))+'</td>'
+        +'<td style="padding:5px 6px;font-size:11px;border:1px solid #e0e0e0;text-align:center">'+esc(v('ra'+i+'d'))+'</td>'
+        +'<td style="padding:5px 6px;font-size:11px;border:1px solid #e0e0e0;text-align:center">'+esc(v('ra'+i+'e'))+'</td></tr>';
+    }
+  });
+
+  var flowColors = {'도입':'#9FE1CB','전개①':'#B5D4F4','전개②':'#FAC775','정리':'#F4C0D1'};
+  var flowRows = [
+    ['도입', v('f1a'), v('f1b'), v('f1c')],
+    ['전개①', v('f2a'), v('f2b'), v('f2c')],
+    ['전개②', v('f3a'), v('f3b'), v('f3c')],
+    ['정리', v('f4a'), v('f4b'), v('f4c')]
+  ].map(function(r){
+    var c = flowColors[r[0]];
+    return '<tr>'
+      +'<td style="padding:7px 8px;font-size:12px;font-weight:700;border:1px solid #e0e0e0;text-align:center;background:'+c+'44;border-left:4px solid '+c+'">'+r[0]+'</td>'
+      +'<td style="padding:7px 8px;font-size:12px;border:1px solid #e0e0e0;line-height:1.6">'+esc(r[1])+'</td>'
+      +'<td style="padding:7px 8px;font-size:12px;border:1px solid #e0e0e0;line-height:1.6">'+esc(r[2])+'</td>'
+      +'<td style="padding:7px 8px;font-size:12px;border:1px solid #e0e0e0;line-height:1.6">'+esc(r[3])+'</td>'
+      +'</tr>';
+  }).join('');
+
+  var today = new Date().toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric'});
+
+  var html = '<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">'
+    +'<title>수업설계안 — '+esc(v('name'))+'</title>'
+    +'<style>'
+    +'@import url(\'https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap\');'
+    +'*{box-sizing:border-box;margin:0;padding:0}'
+    +'body{font-family:\'Noto Sans KR\',sans-serif;color:#1a1a1a;padding:32px 36px;font-size:13px;line-height:1.6}'
+    +'.header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:6px;padding-bottom:12px;border-bottom:3px solid #1D9E75}'
+    +'.header h1{font-size:17px;font-weight:700;color:#0F6E56}'
+    +'.header .meta{font-size:11px;color:#888;text-align:right}'
+    +'.info-bar{background:#f4f9f6;border:1px solid #c8e6d8;border-radius:6px;padding:8px 14px;margin-bottom:18px;font-size:12px;display:flex;gap:20px}'
+    +'.info-bar span b{color:#0F6E56;font-weight:700}'
+    +'.sec-title{padding:6px 14px;font-size:13px;font-weight:700;margin:18px 0 8px;border-radius:6px;color:#fff}'
+    +'.s1{background:#1D9E75}.s2{background:#185FA5}.s3{background:#854F0B}'
+    +'table{width:100%;border-collapse:collapse;margin-bottom:12px}'
+    +'.sub-title{font-size:12px;font-weight:700;color:#185FA5;margin:12px 0 6px}'
+    +'.sub-title2{font-size:12px;font-weight:700;color:#854F0B;margin:12px 0 6px}'
+    +'@media print{body{padding:16px 20px}@page{margin:1.5cm;size:A4}}'
+    +'</style></head><body>'
+    +'<div class="header">'
+    +'<h1>📋 AI·디지털 도구를 활용한 백워드 기반 수업설계안</h1>'
+    +'<div class="meta">7과정 집합 연수<br>작성일: '+today+'</div>'
+    +'</div>'
+    +'<div class="info-bar">'
+    +'<span><b>이름</b> '+esc(v('name'))+'</span>'
+    +'<span><b>학교</b> '+esc(v('school'))+'</span>'
+    +'<span><b>교과·학년</b> '+esc(v('subject'))+'</span>'
+    +'</div>'
+
+    +'<div class="sec-title s1">STEP 1 — 바람직한 결과 규명 (Desired Results)</div>'
+    +'<table><tbody>'
+    +row('성취기준', v('standard'))
+    +row('핵심 질문', v('essQ'))
+    +row('이해', v('understand'))
+    +row('핵심 지식 & 기능', v('kskills'))
+    +'</tbody></table>'
+
+    +'<div class="sec-title s2">STEP 2 — 이해의 증거 결정 (Evidence of Understanding)</div>'
+    +'<table><tbody>'
+    +row('과제 유형', v('taskType'))
+    +row('수행 조건', v('taskCond'))
+    +row('평가 방법', v('taskEval'))
+    +row('AI 도구 활용 계획', v('taskAI'))
+    +'</tbody></table>'
+    +(rubricRows ? '<p class="sub-title">루브릭 (간략 버전)</p><table><thead><tr>'
+      +'<th style="padding:6px 8px;font-size:12px;background:#E6F1FB;border:1px solid #B5D4F4;text-align:left;width:140px">평가 영역</th>'
+      +'<th style="padding:6px 8px;font-size:12px;background:#E6F1FB;border:1px solid #B5D4F4;text-align:center">A</th>'
+      +'<th style="padding:6px 8px;font-size:12px;background:#E6F1FB;border:1px solid #B5D4F4;text-align:center">B</th>'
+      +'<th style="padding:6px 8px;font-size:12px;background:#E6F1FB;border:1px solid #B5D4F4;text-align:center">C</th>'
+      +'<th style="padding:6px 8px;font-size:12px;background:#E6F1FB;border:1px solid #B5D4F4;text-align:center">D</th>'
+      +'<th style="padding:6px 8px;font-size:12px;background:#E6F1FB;border:1px solid #B5D4F4;text-align:center">E</th>'
+      +'</tr></thead><tbody>'+rubricRows+'</tbody></table>' : '')
+
+    +'<div class="sec-title s3">STEP 3 — 학습 경험 설계 (Learning Plan)</div>'
+    +'<table><thead><tr>'
+    +'<th style="padding:6px 8px;font-size:12px;background:#FFF3E0;border:1px solid #e0e0e0;width:60px;text-align:center">단계</th>'
+    +'<th style="padding:6px 8px;font-size:12px;background:#FFF3E0;border:1px solid #e0e0e0">학습 활동</th>'
+    +'<th style="padding:6px 8px;font-size:12px;background:#FFF3E0;border:1px solid #e0e0e0">AI·디지털 도구</th>'
+    +'<th style="padding:6px 8px;font-size:12px;background:#FFF3E0;border:1px solid #e0e0e0">교육적 목적 (Why?)</th>'
+    +'</tr></thead><tbody>'+flowRows+'</tbody></table>'
+
+    +'<p class="sub-title2">최종 체크리스트</p>'
+    +'<table><tbody>'+checkHtml+'</tbody></table>'
+    +'<p style="font-size:10px;color:#aaa;margin-top:24px;text-align:center;border-top:1px solid #eee;padding-top:12px">'
+    +'집합 9차시에서 도구 심화 실습과 체크리스트 점검을 통해 더욱 구체화할 예정입니다.</p>'
+    +'</body></html>';
+
+  var win = window.open('', '_blank', 'width=950,height=750');
+  if(!win){ alert('팝업이 차단되었습니다. 브라우저에서 팝업 허용 후 다시 시도하세요.'); return; }
+  win.document.write(html);
+  win.document.close();
+  win.onload = function(){ setTimeout(function(){ win.print(); }, 500); };
+}
+</script>
+
+</body>
+</html>
